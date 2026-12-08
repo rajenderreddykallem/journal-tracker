@@ -1,0 +1,24 @@
+name: Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: Include what you expected instead. }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, placeholder: "1. Go to …\n2. Click …\n3. See …" }
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where are you running it?
+      options: [Web app (GitHub Pages), Installed web app (PWA), Windows desktop app, macOS desktop app, Linux desktop app, Self-hosted]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version, description: "From the release you installed, e.g. v1.0.0" }
+  - type: textarea
+    id: extra
+    attributes: { label: Anything else?, description: "Browser/OS, screenshots, console errors. Never paste API keys or personal journal entries." }

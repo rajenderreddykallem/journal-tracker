@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journal Tracker</title>
+<meta name="description" content="A private daily journal and habit tracker: log activities by category, reflect, see insights, and get optional AI coaching with your own API key.">
+<meta name="theme-color" content="#1b2a52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="band wrap top">
+  <h1>Journal Tracker</h1><span id="status" class="chip">Loading…</span>
+  <nav class="tabs" aria-label="Views"><a href="#today">Today</a><a href="#insights">Insights</a><a href="#coach">Coach</a><a href="#customize">Customize</a></nav>
+  <button id="installBtn" class="pri" hidden>Install app</button>
+</header>
+
+<main id="v-today" class="band wrap" style="padding-top:20px">
+  <div class="daybar">
+    <span id="dayName">Today</span>
+    <button id="prev" aria-label="Previous day">‹</button>
+    <input type="date" id="date" aria-label="Pick a date">
+    <button id="next" aria-label="Next day">›</button>
+    <button id="goToday">Today</button>
+    <div class="score" aria-live="polite">
+      <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="6"/><circle id="ring" cx="22" cy="22" r="18" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 113.1"/></svg>
+      <div><b id="scoreTxt">0%</b><small>day score</small></div>
+    </div>
+  </div>
+
+  <section class="affirm" aria-label="Daily affirmation">
+    <div><p class="lbl">Today's affirmation</p><blockquote id="affText">Loading…</blockquote></div>
+    <button id="affNew">New affirmation</button>
+  </section>
+
+  <fieldset id="log" disabled>
+    <div class="cats" id="cats"></div>
+    <div class="refl">
+      <div class="box"><h3>Highlights of the day</h3><p>The moments worth remembering.</p><textarea data-f="highlights" aria-label="Highlights of the day"></textarea></div>
+      <div class="box"><h3>Notes: what I learned</h3><p>Important things learned today.</p><textarea data-f="notes" aria-label="Notes, what I learned"></textarea></div>
+      <div class="box"><h3>How could I have made it better today?</h3><p>One honest, kind look back.</p><textarea data-f="better" aria-label="How could I have made it better today"></textarea></div>
+      <div class="box"><h3>Grateful to</h3><p>People, moments and things I'm thankful for.</p><textarea data-f="grateful" aria-label="Grateful to"></textarea></div>
+      <div class="box wide"><h3>Thoughts, feelings, doodles</h3><p>Write freely, or sketch.</p>
+        <div class="doodle">
+          <textarea data-f="thoughts" aria-label="Thoughts and feelings" style="min-height:100%"></textarea>
+          <div><canvas id="pad" width="900" height="390" aria-label="Doodle pad"></canvas>
+            <div class="padtools"><button id="clearPad">Clear doodle</button><small id="padMsg">Draw with your mouse, pen or finger.</small></div></div>
+        </div>
+      </div>
+    </div>
+    <p id="saved" aria-live="polite"></p>
+  </fieldset>
+</main>
+
+<section id="v-insights" class="band wrap" hidden style="padding-top:20px">
+  <div class="tiles" id="tiles"></div>
+  <div class="panel"><h2>Day score, last 30 days</h2><div class="trend" id="trend"></div><div class="axis" id="axis"></div></div>
+  <div class="panel"><h2>Activity heatmap, last 28 days</h2><div class="scroll"><div class="heat" id="heat"></div></div></div>
+  <div class="two">
+    <div class="panel"><h2>What's working (14 days)</h2><ul class="list" id="working"></ul></div>
+    <div class="panel"><h2>Needs attention (14 days)</h2><ul class="list" id="attention"></ul></div>
+  </div>
+  <div class="panel best"><h2>Your best days</h2><ul class="list" id="bestDays"></ul></div>
+</section>
+
+<section id="v-coach" class="band wrap" hidden style="padding-top:20px">
+  <div class="panel" style="margin-top:0">
+    <h2>Coach</h2>
+    <p class="empty" id="coachIntro" style="margin-top:0">Your AI coach reads your recent entries and answers from your own data.</p>
+    <div id="coachUi">
+      <div class="coachbtns" id="coachBtns">
+        <button class="pri" data-q="stuck">I'm stuck today, what worked before?</button>
+        <button data-q="week">Review my last 7 days</button>
+        <button data-q="month">Review my last 30 days</button>
+      </div>
+      <form class="ask" id="askForm"><input id="askIn" placeholder="Ask about your journal, e.g. which activities do I skip most?" aria-label="Ask about your journal"><button>Ask</button></form>
+    </div>
+    <div id="coachOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="v-customize" class="band wrap" hidden style="padding-top:20px">
+  <div class="panel" style="margin-top:0">
+    <h2>Activity sets</h2>
+    <p class="hint" style="margin-top:0">Start from a ready-made set or one you saved, then fine-tune it below. Loading a set only changes the editor until you press Save. Minutes you logged are kept by activity, so switching back later brings them back.</p>
+    <div class="actions"><select id="setPick" class="field" aria-label="Choose a set"></select><button id="setLoad">Load into editor</button></div>
+    <p class="hint" id="setDesc"></p>
+    <div class="actions" style="margin-top:6px"><input id="setName" class="field" placeholder="Name for your current setup" maxlength="60" aria-label="Name for your set"><button id="setSave">Save current setup as a set</button><span id="setMsg" class="msg" aria-live="polite"></span></div>
+    <ul class="list sets" id="mySets" style="margin-top:10px"></ul>
+  </div>
+
+  <div id="editor"></div>
+  <div class="ed-bar"><button class="pri" id="edSave" disabled>Save changes</button><button id="edAddCat">+ Add category</button><button id="edCancel">Discard changes</button><span id="edMsg" class="msg" aria-live="polite"></span></div>
+
+  <div class="panel" id="aiPanel">
+    <h2>AI assistant (optional)</h2>
+    <p class="hint" style="margin-top:0">Turns on the daily AI affirmation and the Coach. Bring your own API key. It's stored only on this device and sent only to the provider you choose. Leave this empty to use the app fully offline with the built-in affirmations.</p>
+    <div class="form">
+      <label>Provider<select id="aiProvider" class="field"><option value="">None (offline)</option><option value="anthropic">Anthropic (Claude)</option><option value="openai">OpenAI</option><option value="compatible">OpenAI-compatible (Gemini, OpenRouter, Ollama…)</option></select></label>
+      <label>Model<input id="aiModel" class="field" placeholder="Model name" autocomplete="off" spellcheck="false"></label>
+      <label id="aiBaseWrap">Base URL<input id="aiBase" class="field" placeholder="https://…/v1" autocomplete="off" spellcheck="false"></label>
+      <label>API key<input id="aiKey" class="field" type="password" placeholder="Paste your key" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <label class="check"><input type="checkbox" id="aiAuto" checked> Write a new AI affirmation automatically each day</label>
+    <div class="actions" style="margin-top:10px"><button class="pri" id="aiSave">Save AI settings</button><button id="aiTest">Test connection</button><button id="aiForget" class="danger">Remove key</button><span id="aiMsg" class="msg" aria-live="polite"></span></div>
+  </div>
+
+  <div class="panel">
+    <h2>Your data</h2>
+    <p class="hint" style="margin-top:0">Everything is stored privately on this device. Back up regularly, and use a backup to move to another computer. Backups never include your API key.</p>
+    <div class="actions"><button id="exportBtn">Download backup</button><button id="copyBtn">Copy backup</button>
+      <label class="field" style="display:inline-flex;align-items:center;cursor:pointer">Import backup<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+      <button id="eraseBtn" class="danger">Erase all data</button><span id="dataMsg" class="msg" aria-live="polite"></span></div>
+  </div>
+</section>
+
+<footer class="band wrap hint" style="padding-top:0">Journal Tracker · open source under the MIT License · <a href="https://github.com/rajenderreddykallem/journal-tracker" style="color:inherit">GitHub</a></footer>
+
+<script src="js/presets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "journal-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A private daily journal and habit tracker with insights and optional bring-your-own-key AI coaching.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/rajenderreddykallem/journal-tracker.git" },
+  "scripts": {
+    "start": "npx --yes serve app -l 5173",
+    "check": "node scripts/check.mjs",
+    "tauri": "tauri",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "version:sync": "node scripts/sync-version.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0"
+  }
+}

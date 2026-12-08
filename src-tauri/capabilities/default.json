@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Journal Tracker needs no native permissions: it is a web app in a window.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
