@@ -74,7 +74,7 @@ Versions are `MAJOR.MINOR.PATCH` ([semver.org](https://semver.org)):
 
 Pre-releases use a suffix: `1.5.0-beta.1`. They are published as GitHub pre-releases.
 
-The version lives in four files. Change them together with `npm run version:sync -- X.Y.Z` (package.json, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and the `app/sw.js` cache name). `npm run check` fails if they disagree, or if `CHANGELOG.md` lacks a section for the version.
+The version lives in five files. Change them together with `npm run version:sync -- X.Y.Z` (package.json, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, `src-tauri/Cargo.lock`, and the `app/sw.js` cache name). `npm run check` fails if they disagree, or if `CHANGELOG.md` lacks a section for the version.
 
 ## 5. Tags
 

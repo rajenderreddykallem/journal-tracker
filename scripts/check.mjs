@@ -1,7 +1,7 @@
 // Quality gate used by CI and by contributors: `npm run check`.
 // - every JavaScript file parses
 // - JSON config files parse
-// - the version is identical in package.json, tauri.conf.json, Cargo.toml and sw.js
+// - the version is identical in package.json, tauri.conf.json, Cargo.toml, Cargo.lock and sw.js
 // - CHANGELOG.md has a section for the current version
 import { readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -25,6 +25,7 @@ const versions = {
   'package.json': json['package.json']?.version,
   'src-tauri/tauri.conf.json': json['src-tauri/tauri.conf.json']?.version,
   'src-tauri/Cargo.toml': (readFileSync('src-tauri/Cargo.toml', 'utf8').match(/^version\s*=\s*"([^"]+)"/m) || [])[1],
+  'src-tauri/Cargo.lock': (readFileSync('src-tauri/Cargo.lock', 'utf8').match(/name = "journal-tracker"\r?\nversion = "([^"]+)"/) || [])[1],
   'app/sw.js': (readFileSync('app/sw.js', 'utf8').match(/const VERSION = 'jt-v([^']+)'/) || [])[1]
 };
 const v = versions['package.json'];
