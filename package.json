@@ -14,6 +14,6 @@
     "version:sync": "node scripts/sync-version.mjs"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "^2.1.0"
+    "@tauri-apps/cli": "^2.13.1"
   }
 }
